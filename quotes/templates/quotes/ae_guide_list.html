@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}A&E Appetite Guides - List{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="card-title" style="margin-bottom: 0;">A&E Appetite Guides</h1>
+        <a href="{% url 'ae_guide_create' %}" class="btn btn-primary">Create New Guide</a>
+    </div>
+
+    {% if guides %}
+    <table>
+        <thead>
+            <tr>
+                <th>Firm Name</th>
+                <th>Project Type</th>
+                <th>Annual Revenue</th>
+                <th>Professionals</th>
+                <th>Created</th>
+                <th>Download PDF (3 Methods)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for guide in guides %}
+            <tr>
+                <td><strong>{{ guide.firm_name }}</strong></td>
+                <td>{{ guide.get_project_type_display }}</td>
+                <td>${{ guide.annual_revenue|floatformat:0 }}</td>
+                <td>{{ guide.num_professionals }}</td>
+                <td>{{ guide.created_at|date:"m/d/Y" }}</td>
+                <td>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="{% url 'method1_filled_pdf' guide.id %}"
+                           style="color: #1e3a5f; text-decoration: none; font-size: 0.9rem;">
+                            📐 Method 1 (Typst)
+                        </a>
+                        <a href="{% url 'method2_filled_pdf' guide.id %}"
+                           style="color: #17a2b8; text-decoration: none; font-size: 0.9rem;">
+                            📐 Method 2 (Typst)
+                        </a>
+                        <a href="{% url 'method3_filled_pdf' guide.id %}"
+                           style="color: #28a745; text-decoration: none; font-size: 0.9rem;">
+                            📊 Method 3 (ReportLab)
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if is_paginated %}
+    <div style="margin-top: 2rem; text-align: center;">
+        {% if page_obj.has_previous %}
+        <a href="?page=1" class="btn btn-secondary">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Previous</a>
+        {% endif %}
+
+        <span style="margin: 0 1rem;">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div style="text-align: center; padding: 3rem; color: #666;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">📐</div>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">No guides created yet</p>
+        <p>Create your first A&E Appetite Guide to get started!</p>
+        <div style="margin-top: 2rem;">
+            <a href="{% url 'ae_guide_create' %}" class="btn btn-primary">Create First Guide</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}

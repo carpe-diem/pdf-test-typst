@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Create A&E Appetite Guide{% endblock %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <div class="card">
+        <h1 class="card-title">Create A&E Appetite Guide</h1>
+        <p style="color: #666; margin-bottom: 2rem;">
+            Complete these 4 simple fields to generate your Architecture & Engineering appetite guide PDF.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">
+                    {{ form.firm_name.label }}
+                    <span style="color: #dc3545;">*</span>
+                </label>
+                {{ form.firm_name }}
+                <small style="color: #666;">{{ form.firm_name.help_text }}</small>
+                {% if form.firm_name.errors %}
+                    <div style="color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;">
+                        {{ form.firm_name.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    {{ form.annual_revenue.label }}
+                    <span style="color: #dc3545;">*</span>
+                </label>
+                <div style="position: relative;">
+                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #666;">$</span>
+                    <input type="number" name="{{ form.annual_revenue.name }}"
+                           value="{{ form.annual_revenue.value|default:'' }}"
+                           class="form-control"
+                           style="padding-left: 28px;"
+                           step="0.01"
+                           placeholder="5000000"
+                           required>
+                </div>
+                <small style="color: #666;">{{ form.annual_revenue.help_text }}</small>
+                {% if form.annual_revenue.errors %}
+                    <div style="color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;">
+                        {{ form.annual_revenue.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    {{ form.project_type.label }}
+                    <span style="color: #dc3545;">*</span>
+                </label>
+                {{ form.project_type }}
+                {% if form.project_type.errors %}
+                    <div style="color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;">
+                        {{ form.project_type.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    {{ form.num_professionals.label }}
+                    <span style="color: #dc3545;">*</span>
+                </label>
+                {{ form.num_professionals }}
+                <small style="color: #666;">{{ form.num_professionals.help_text }}</small>
+                {% if form.num_professionals.errors %}
+                    <div style="color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;">
+                        {{ form.num_professionals.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.75rem 2rem;">
+                    Generate PDF →
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

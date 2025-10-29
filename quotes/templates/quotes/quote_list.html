@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Quotes List - Insurance Quote System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="card-title" style="margin-bottom: 0;">Insurance Quotes</h1>
+        <a href="{% url 'quote_create' %}" class="btn btn-primary">Create New Quote</a>
+    </div>
+
+    {% if quotes %}
+    <table>
+        <thead>
+            <tr>
+                <th>Quote Number</th>
+                <th>Named Insured</th>
+                <th>Issue Date</th>
+                <th>Total Premium</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for quote in quotes %}
+            <tr>
+                <td><strong>{{ quote.quote_number }}</strong></td>
+                <td>{{ quote.named_insured }}</td>
+                <td>{{ quote.issue_date|date:"m/d/Y" }}</td>
+                <td>${{ quote.total_premium|floatformat:2 }}</td>
+                <td>{{ quote.created_at|date:"m/d/Y" }}</td>
+                <td>
+                    <a href="{% url 'quote_preview' quote.id %}" style="color: #4a9fb8; text-decoration: none; margin-right: 1rem;">Preview</a>
+                    <a href="{% url 'quote_pdf_id' quote.id %}" style="color: #28a745; text-decoration: none;">Download PDF</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if is_paginated %}
+    <div style="margin-top: 2rem; text-align: center;">
+        {% if page_obj.has_previous %}
+        <a href="?page=1" class="btn btn-secondary">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Previous</a>
+        {% endif %}
+
+        <span style="margin: 0 1rem;">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div style="text-align: center; padding: 3rem; color: #666;">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">No quotes found</p>
+        <p>Create your first quote to get started!</p>
+    </div>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}

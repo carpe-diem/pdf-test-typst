@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Successful - Method 3{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-success">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">Success! (Method 3: Pure ReportLab)</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <h4 class="alert-heading">Data Extracted Successfully!</h4>
+                        <p>PyPDF2 successfully extracted the following data from your ReportLab PDF:</p>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Firm Name:</th>
+                            <td>{{ guide.firm_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Annual Revenue:</th>
+                            <td>${{ guide.annual_revenue|floatformat:2 }}</td>
+                        </tr>
+                        <tr>
+                            <th>Project Type:</th>
+                            <td>{{ guide.get_project_type_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Licensed Professionals:</th>
+                            <td>{{ guide.num_professionals }}</td>
+                        </tr>
+                        <tr>
+                            <th>Created:</th>
+                            <td>{{ guide.created_at|date:"F j, Y g:i A" }}</td>
+                        </tr>
+                    </table>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-success">Back to Home</a>
+                        <a href="{% url 'ae_guide_list' %}" class="btn btn-outline-secondary">View All Guides</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

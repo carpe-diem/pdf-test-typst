@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload A&E Form - A&E Appetite Guide{% endblock %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 4rem; color: #4a9fb8; margin-bottom: 1rem;">📤</div>
+        <h1 style="color: #1e3a5f;">Upload Completed A&E Form</h1>
+        <p style="color: #666; font-size: 1.1rem;">
+            Upload your completed A&E Appetite Guide form PDF and we'll automatically extract the data.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Upload Form</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 1rem; margin-bottom: 1rem; border-radius: 8px; background: {% if message.tags == 'error' %}#fee; border: 1px solid #fcc{% else %}#efe; border: 1px solid #cfc{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div style="margin-bottom: 1.5rem;">
+                <label for="{{ form.pdf_file.id_for_label }}" style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #1e3a5f;">
+                    Select PDF File:
+                </label>
+                {{ form.pdf_file }}
+                {% if form.pdf_file.errors %}
+                    <p style="color: #d32f2f; font-size: 0.9rem; margin-top: 0.5rem;">{{ form.pdf_file.errors.0 }}</p>
+                {% endif %}
+                <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                    Upload the completed A&E Appetite Guide form (PDF only, max 10MB)
+                </p>
+            </div>
+
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    Upload and Process
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-secondary" style="flex: 1; text-align: center; text-decoration: none;">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+        <h3 style="color: #1e3a5f; margin-top: 0;">Don't have a form yet?</h3>
+        <p style="color: #666; margin-bottom: 1rem;">
+            Download a blank form, fill it out in your PDF reader, and then upload it here.
+        </p>
+        <a href="{% url 'ae_blank_form' %}" class="btn btn-secondary">
+            Download Blank Form
+        </a>
+    </div>
+</div>
+{% endblock %}

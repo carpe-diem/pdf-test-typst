@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Applications List - Insurance Quote System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="card-title" style="margin-bottom: 0;">Application Forms</h1>
+        <a href="{% url 'application_upload' %}" class="btn btn-primary">Upload Application</a>
+    </div>
+
+    {% if applications %}
+    <table>
+        <thead>
+            <tr>
+                <th>Company Name</th>
+                <th>Contact Person</th>
+                <th>Email</th>
+                <th>Employees</th>
+                <th>Submitted</th>
+                <th>Coverages</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td><strong>{{ app.company_name }}</strong></td>
+                <td>{{ app.contact_person }}</td>
+                <td>{{ app.email }}</td>
+                <td>{{ app.num_employees }}</td>
+                <td>{{ app.submitted_at|date:"m/d/Y" }}</td>
+                <td>
+                    <div style="display: flex; gap: 0.25rem; flex-wrap: wrap;">
+                        {% if app.coverage_do %}
+                        <span style="background-color: #4a9fb8; color: white; padding: 0.25rem 0.5rem; border-radius: 3px; font-size: 0.75rem;">D&O</span>
+                        {% endif %}
+                        {% if app.coverage_epli %}
+                        <span style="background-color: #4a9fb8; color: white; padding: 0.25rem 0.5rem; border-radius: 3px; font-size: 0.75rem;">EPLI</span>
+                        {% endif %}
+                        {% if app.coverage_fiduciary %}
+                        <span style="background-color: #4a9fb8; color: white; padding: 0.25rem 0.5rem; border-radius: 3px; font-size: 0.75rem;">Fiduciary</span>
+                        {% endif %}
+                        {% if app.coverage_crime %}
+                        <span style="background-color: #4a9fb8; color: white; padding: 0.25rem 0.5rem; border-radius: 3px; font-size: 0.75rem;">Crime</span>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if is_paginated %}
+    <div style="margin-top: 2rem; text-align: center;">
+        {% if page_obj.has_previous %}
+        <a href="?page=1" class="btn btn-secondary">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Previous</a>
+        {% endif %}
+
+        <span style="margin: 0 1rem;">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div style="text-align: center; padding: 3rem; color: #666;">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">No applications found</p>
+        <p>Upload your first application to get started!</p>
+    </div>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}

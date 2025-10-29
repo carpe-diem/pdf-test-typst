@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Application - Insurance Quote System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Upload Application Form</h1>
+    <p style="color: #666; margin-bottom: 2rem;">
+        Upload a completed insurance application form PDF. The system will automatically extract the form data and save it to the database.
+    </p>
+
+    <div style="background-color: #d1ecf1; border-left: 4px solid #0c5460; padding: 1rem; margin-bottom: 2rem; border-radius: 4px;">
+        <strong style="color: #0c5460;">Instructions:</strong>
+        <ol style="margin-left: 1.5rem; margin-top: 0.5rem; color: #0c5460;">
+            <li>Download the blank application form first if you haven't already</li>
+            <li>Fill out the form using a PDF reader (Adobe Acrobat, Preview, etc.)</li>
+            <li>Save the completed form</li>
+            <li>Upload it here to extract and save the data</li>
+        </ol>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label class="form-label">{{ form.pdf_file.label }}</label>
+            {{ form.pdf_file }}
+            {% if form.pdf_file.help_text %}
+            <small style="color: #666; display: block; margin-top: 0.5rem;">{{ form.pdf_file.help_text }}</small>
+            {% endif %}
+            {% if form.pdf_file.errors %}
+            <div style="color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;">
+                {{ form.pdf_file.errors }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Upload and Process</button>
+            <a href="{% url 'application_form' %}" class="btn btn-secondary">Download Blank Form</a>
+            <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2 class="card-title">How It Works</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">1️⃣</div>
+            <h3 style="color: #1e3a5f; margin-bottom: 0.5rem;">Download Form</h3>
+            <p style="color: #666; font-size: 0.9rem;">Get the blank editable PDF form</p>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">2️⃣</div>
+            <h3 style="color: #1e3a5f; margin-bottom: 0.5rem;">Fill It Out</h3>
+            <p style="color: #666; font-size: 0.9rem;">Complete all fields in your PDF reader</p>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">3️⃣</div>
+            <h3 style="color: #1e3a5f; margin-bottom: 0.5rem;">Upload Here</h3>
+            <p style="color: #666; font-size: 0.9rem;">System extracts data automatically</p>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+            <h3 style="color: #1e3a5f; margin-bottom: 0.5rem;">Done!</h3>
+            <p style="color: #666; font-size: 0.9rem;">Data saved to database</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

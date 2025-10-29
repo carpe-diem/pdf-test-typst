@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm 1.5cm;
+            @bottom-right {
+                content: "Page 2";
+                font-size: 9pt;
+                color: #999;
+            }
+            @bottom-left {
+                content: "© 2025 Counterpart Insurance";
+                font-size: 9pt;
+                color: #999;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            font-size: 10pt;
+            position: relative;
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 120pt;
+            color: rgba(200, 200, 200, 0.2);
+            z-index: -1;
+            font-weight: bold;
+            letter-spacing: 10px;
+        }
+
+        .page-header {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .header-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .header-item {
+            margin-bottom: 10px;
+        }
+
+        .header-label {
+            font-size: 9pt;
+            opacity: 0.8;
+            margin-bottom: 3px;
+        }
+
+        .header-value {
+            font-size: 11pt;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4a9fb8;
+        }
+
+        .item-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4a9fb8;
+        }
+
+        .item-title {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        .item-content {
+            font-size: 10pt;
+            line-height: 1.6;
+        }
+
+        .address-block {
+            margin-top: 5px;
+        }
+
+        .coverage-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 9pt;
+        }
+
+        .coverage-table th {
+            background-color: #e8f4f8;
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 2px solid #1e3a5f;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        .coverage-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .coverage-table tr:last-child td {
+            border-bottom: 2px solid #1e3a5f;
+        }
+
+        .amount {
+            text-align: right;
+        }
+
+        .checkbox {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #1e3a5f;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .checkbox.checked {
+            background-color: #4a9fb8;
+        }
+
+        .checkbox.checked:after {
+            content: "✓";
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            line-height: 12px;
+        }
+
+        .coverage-list {
+            margin-top: 10px;
+        }
+
+        .coverage-item {
+            padding: 8px 0;
+            font-size: 10pt;
+        }
+
+        .total-box {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 11pt;
+        }
+
+        .total-row.grand {
+            font-size: 16pt;
+            font-weight: bold;
+            padding-top: 10px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">SAMPLE</div>
+
+    <div class="page-header">
+        <div class="header-grid">
+            <div>
+                <div class="header-item">
+                    <div class="header-label">Quote Number</div>
+                    <div class="header-value">{{ data.quote_number }}</div>
+                </div>
+                <div class="header-item">
+                    <div class="header-label">Issue Date</div>
+                    <div class="header-value">{{ data.issue_date }}</div>
+                </div>
+            </div>
+            <div>
+                <div class="header-item">
+                    <div class="header-label">Named Insured</div>
+                    <div class="header-value">{{ data.named_insured }}</div>
+                </div>
+                {% if data.dba %}
+                <div class="header-item">
+                    <div class="header-label">DBA</div>
+                    <div class="header-value">{{ data.dba }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Item 1: Named Insured and Address</div>
+        <div class="item-box">
+            <div class="item-title">{{ data.named_insured }}</div>
+            <div class="item-content">
+                {% if data.dba %}
+                <div>DBA: {{ data.dba }}</div>
+                {% endif %}
+                <div class="address-block">
+                    <div>{{ data.address.street }}</div>
+                    <div>{{ data.address.city }}, {{ data.address.state }} {{ data.address.zip }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Item 2: Policy Period</div>
+        <div class="item-box">
+            <div class="item-content">
+                <strong>From:</strong> {{ data.policy_period.start }} 12:01 AM
+                <br>
+                <strong>To:</strong> {{ data.policy_period.end }} 12:01 AM
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Item 3: Coverage Types</div>
+        <div class="item-box">
+            <div class="coverage-list">
+                {% for coverage in data.coverage_types %}
+                <div class="coverage-item">
+                    <span class="checkbox checked"></span>
+                    {{ coverage }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Item 4: Coverage Options and Premium</div>
+
+        <table class="coverage-table">
+            <thead>
+                <tr>
+                    <th>Insuring Agreement</th>
+                    <th class="amount">Limit</th>
+                    <th class="amount">Retention</th>
+                    <th class="amount">Premium</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for option in data.coverage_options %}
+                <tr>
+                    <td><strong>{{ option.insuring_agreement }}</strong></td>
+                    <td class="amount">${{ option.limit|floatformat:0 }}</td>
+                    <td class="amount">${{ option.retention|floatformat:0 }}</td>
+                    <td class="amount">${{ option.premium|floatformat:0 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-box">
+            <div class="total-row">
+                <span>Aggregate Limit:</span>
+                <span>${{ data.aggregate_limit|floatformat:0 }}</span>
+            </div>
+            <div class="total-row grand">
+                <span>Total Annual Premium:</span>
+                <span>${{ data.total_premium|floatformat:0 }}</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

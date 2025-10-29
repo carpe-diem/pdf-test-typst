@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: ae_appetite_guide
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8010"
+    volumes:
+      - .:/app
+      - media_volume:/app/media
+      - static_volume:/app/staticfiles
+    ports:
+      - "8010:8010"
+    environment:
+      - DEBUG=True
+      - DJANGO_SETTINGS_MODULE=insurance_project.settings
+    stdin_open: true
+    tty: true
+
+volumes:
+  media_volume:
+  static_volume:

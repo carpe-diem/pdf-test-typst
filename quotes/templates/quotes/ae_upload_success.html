@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Success - A&E Appetite Guide{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 5rem; color: #4ade80; margin-bottom: 1rem;">✅</div>
+        <h1 style="color: #1e3a5f;">Upload Successful!</h1>
+        <p style="color: #666; font-size: 1.1rem;">
+            Your A&E Appetite Guide form has been processed successfully.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Extracted Data</h2>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">Firm Name</div>
+                <div style="font-size: 1.2rem; font-weight: bold; color: #1e3a5f;">
+                    {{ guide.firm_name }}
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">Annual Revenue</div>
+                <div style="font-size: 1.2rem; font-weight: bold; color: #1e3a5f;">
+                    ${{ guide.annual_revenue|floatformat:0 }}
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">Project Type</div>
+                <div style="font-size: 1.2rem; font-weight: bold; color: #1e3a5f;">
+                    {{ guide.get_project_type_display }}
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">Licensed Professionals</div>
+                <div style="font-size: 1.2rem; font-weight: bold; color: #1e3a5f;">
+                    {{ guide.num_professionals }}
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #e8f4f8; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="font-size: 2rem;">📄</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: bold; color: #1e3a5f; margin-bottom: 0.3rem;">
+                        A&E Appetite Guide PDF Generated
+                    </div>
+                    <div style="color: #666; font-size: 0.9rem;">
+                        Your professional appetite guide has been created and saved.
+                    </div>
+                </div>
+                <div>
+                    {% if guide.generated_pdf %}
+                        <a href="{% url 'ae_guide_pdf' guide.id %}" class="btn btn-primary">
+                            Download PDF
+                        </a>
+                    {% else %}
+                        <span style="color: #d32f2f; font-size: 0.9rem;">PDF generation failed</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <a href="{% url 'ae_upload_form' %}" class="btn btn-secondary" style="flex: 1; text-align: center; text-decoration: none;">
+                Upload Another Form
+            </a>
+            <a href="{% url 'ae_guide_list' %}" class="btn btn-secondary" style="flex: 1; text-align: center; text-decoration: none;">
+                View All Guides
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-primary" style="flex: 1; text-align: center; text-decoration: none;">
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem; text-align: center; color: #666; font-size: 0.9rem;">
+        <p>Guide created on {{ guide.created_at|date:"F j, Y \a\t g:i A" }}</p>
+    </div>
+</div>
+{% endblock %}

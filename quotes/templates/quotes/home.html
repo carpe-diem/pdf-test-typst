@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - A&E Appetite Guide Comparison{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 2.5rem; color: #1e3a5f; margin-bottom: 1rem;">
+        A&E Appetite Guide - PDF Generation Methods
+    </h1>
+    <p style="font-size: 1.2rem; color: #666;">
+        Compare 3 different approaches for generating editable PDF forms
+    </p>
+</div>
+
+<!-- Method 1: Typst + ReportLab + PyPDF2 -->
+<div style="margin-bottom: 3rem; border: 2px solid #1e3a5f; border-radius: 12px; padding: 2rem; background: #f8f9fa;">
+    <h2 style="color: #1e3a5f; margin-bottom: 0.5rem; font-size: 1.8rem;">
+        Method 1: Typst Rendering → ReportLab Editable Form → PyPDF Reading
+    </h2>
+    <p style="color: #666; margin-bottom: 2rem;">
+        Uses Typst for beautiful filled PDFs, ReportLab for editable forms, and PyPDF2 for data extraction
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <!-- Step 1 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #4a9fb8; margin-bottom: 1rem;">📐</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 1: Create Online</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                Fill 4 fields, generate with Typst
+            </p>
+            <a href="{% url 'method1_create' %}" class="btn btn-primary">Create Guide</a>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #1e3a5f; margin-bottom: 1rem;">📄</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 2: Download Form</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                ReportLab editable PDF
+            </p>
+            <a href="{% url 'method1_blank_form' %}" class="btn btn-outline-primary">Download</a>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #4a9fb8; margin-bottom: 1rem;">📤</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 3: Upload Form</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                PyPDF2 extracts data
+            </p>
+            <a href="{% url 'method1_upload' %}" class="btn btn-success">Upload</a>
+        </div>
+    </div>
+</div>
+
+<!-- Method 2: Typst + LibreOffice ODT + PyPDF2 -->
+<div style="margin-bottom: 3rem; border: 2px solid #17a2b8; border-radius: 12px; padding: 2rem; background: #f0f8ff;">
+    <h2 style="color: #17a2b8; margin-bottom: 0.5rem; font-size: 1.8rem;">
+        Method 2: Typst Rendering → LibreOffice Static PDF → PyPDF Reading
+    </h2>
+    <p style="color: #666; margin-bottom: 2rem;">
+        Uses Typst for filled PDFs, LibreOffice ODT export for editable forms, and PyPDF2 for extraction
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <!-- Step 1 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #4a9fb8; margin-bottom: 1rem;">📐</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 1: Create Online</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                Fill 4 fields, generate with Typst
+            </p>
+            <a href="{% url 'method2_create' %}" class="btn btn-info">Create Guide</a>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #17a2b8; margin-bottom: 1rem;">📄</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 2: Download Form</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                LibreOffice static PDF
+            </p>
+            <a href="{% url 'method2_static_form' %}" class="btn btn-outline-info">Download</a>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #4a9fb8; margin-bottom: 1rem;">📤</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 3: Upload Form</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                PyPDF2 extracts data
+            </p>
+            <a href="{% url 'method2_upload' %}" class="btn btn-success">Upload</a>
+        </div>
+    </div>
+</div>
+
+<!-- Method 3: Pure ReportLab + PyPDF2 -->
+<div style="margin-bottom: 3rem; border: 2px solid #28a745; border-radius: 12px; padding: 2rem; background: #f0fff4;">
+    <h2 style="color: #28a745; margin-bottom: 0.5rem; font-size: 1.8rem;">
+        Method 3: Pure ReportLab Workflow (Filled + Editable + PyPDF Reading)
+    </h2>
+    <p style="color: #666; margin-bottom: 2rem;">
+        Uses ReportLab for both filled AND editable PDFs, with PyPDF2 for data extraction
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <!-- Step 1 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #28a745; margin-bottom: 1rem;">📊</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 1: Create Online</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                Fill 4 fields, generate with ReportLab
+            </p>
+            <a href="{% url 'method3_create' %}" class="btn btn-success">Create Guide</a>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #28a745; margin-bottom: 1rem;">📄</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 2: Download Form</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                ReportLab editable PDF
+            </p>
+            <a href="{% url 'method3_blank_form' %}" class="btn btn-outline-success">Download</a>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card" style="text-align: center; background: white;">
+            <div style="font-size: 2.5rem; color: #28a745; margin-bottom: 1rem;">📤</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Step 3: Upload Form</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                PyPDF2 extracts data
+            </p>
+            <a href="{% url 'method3_upload' %}" class="btn btn-success">Upload</a>
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #fff3cd; border-radius: 12px;">
+    <h3 style="color: #856404;">💡 Quick Comparison</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem; text-align: left;">
+        <div>
+            <strong>Method 1 (Typst + ReportLab):</strong>
+            <ul style="color: #666; margin-top: 0.5rem; line-height: 1.6;">
+                <li>✅ Beautiful Typst PDFs with professional typography</li>
+                <li>✅ ReportLab reliable form fields</li>
+                <li>✅ PyPDF2 data extraction</li>
+                <li>✅ Declarative Typst syntax (easy to read)</li>
+                <li>⚠️ Requires 2 PDF libraries (Typst + ReportLab)</li>
+                <li>⚠️ Must maintain 2 separate templates</li>
+                <li>❌ Design changes need updates in both places</li>
+            </ul>
+        </div>
+        <div>
+            <strong>Method 2 (Typst + LibreOffice):</strong>
+            <ul style="color: #666; margin-top: 0.5rem; line-height: 1.6;">
+                <li>✅ Beautiful Typst PDFs</li>
+                <li>✅ PyPDF2 data extraction</li>
+                <li>✅ LibreOffice editor</li>
+                <li>✅ Non-technical users can edit templates</li>
+                <li>💡 Could integrate with CMS + PDF server to automate export</li>
+                <li>⚠️ Manual ODT export (unless automated with server)</li>
+                <li>❌ Static PDF must be regenerated for design changes</li>
+            </ul>
+        </div>
+        <div>
+            <strong>Method 3 (Pure ReportLab):</strong>
+            <ul style="color: #666; margin-top: 0.5rem; line-height: 1.6;">
+                <li>✅ Single library for PDF generation (ReportLab only)</li>
+                <li>✅ PyPDF2 data extraction</li>
+                <li>✅ Fully automated (no manual steps)</li>
+                <li>✅ No external tools required</li>
+                <li>✅ One codebase for both filled + editable PDFs</li>
+                <li>⚠️ PDF layout code mixed in views (not separated)</li>
+                <li>⚠️ More verbose Python code vs Typst templates</li>
+                <li>⚠️ ReportLab PLUS (paid) has more features we might need</li>
+                <li>❌ Free version has limited font support</li>
+            </ul>
+        </div>
+    </div>
+    <div style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 8px; border: 1px solid #856404;">
+        <strong style="color: #856404;">📋 Common to all methods:</strong>
+        <ul style="color: #666; margin-top: 0.5rem; line-height: 1.6;">
+            <li>✅ All use PyPDF2 for reliable data extraction</li>
+            <li>✅ All support the same 4 fields (firm_name, annual_revenue, project_type, num_professionals)</li>
+            <li>✅ All create fillable PDF forms with editable fields</li>
+        </ul>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{% url 'ae_guide_list' %}" class="btn btn-secondary btn-lg">View All Guides</a>
+</div>
+{% endblock %}
